@@ -24,10 +24,10 @@ def ratio_control():
 def led_controler():
     global ratio, ON_VALUE, OFF_VALUE, on_time, off_time
     if ratio > 0:
-     led.value(ON_VALUE)
-     time.sleep(on_time)
-     led.value(OFF_VALUE)
-     time.sleep(off_time)
+        led.value(ON_VALUE)   
+        time.sleep(on_time)
+        led.value(OFF_VALUE)
+        time.sleep(off_time)
         
 
 while True :
