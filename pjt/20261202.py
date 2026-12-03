@@ -13,7 +13,7 @@ stable = 1  # 인정된 버튼값 : 1=땜, 0=눌림
 since = 0
 
 led = Pin(4, Pin.OUT, value=0)
-pwm = PWM(led, freq=16000, duty=0)
+#pwm = PWM(led, freq=16000, duty=0)
 red = Pin(33, Pin.OUT, value=1)  # 빨간 LED: 0이켜짐 
 button = Pin(0, Pin.IN, Pin.PULL_UP)
 
@@ -79,13 +79,16 @@ def task_ramp():
 def task_red_blink():
     red.value(1 - red.value())
 
+def task_led_blink():
+    led.value(1 - led.value())
 
 def task_status():
     print("단계", index, "목표 밝기", target)
 
 
 def ext_timer_1ms():
-    task_ramp()
+#    task_ramp()
+    pass
 
 
 def ext_timer_10ms():
@@ -93,12 +96,13 @@ def ext_timer_10ms():
 
 
 def ext_timer_100ms():
-    task_red_blink() # 미션: 100을 200 으로 바꾸면 빨간 LED 깜빡임이 어떻게 달라질까?
+      pass # 미션: 100을 200 으로 바꾸면 빨간 LED 깜빡임이 어떻게 달라질까?
     
 
 def ext_timer_500ms():
     task_status() # 미션 : 500을 100으로 바꾸면 출력 간격이 어떻게 달라질까?
-
+    task_red_blink()
+    task_led_blink()
 
 def extention_timers():
     ext_timer_1ms()
@@ -122,7 +126,7 @@ try:
             extention_timers()
 except KeyboardInterrupt:
     tmr.deinit()
-    pwm.duty(0)
+#   pwm.duty(0)
     red.value(1)
     print("정지")
         
