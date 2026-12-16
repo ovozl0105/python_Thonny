@@ -71,7 +71,10 @@ def task_10ms():
             send("플래시 꺼짐")
         else:
             send("모르는 명령: " + command)
-        command = ""                            # 처리했으니 포스트잇을 뗀다
+        flash.duty(int(command))
+        send("플래쉬 밝기: " + str(int(command)/1023*100) + "%" )
+        command = ""
+        
     now = btn.value()
     if btn_last == 1 and now == 0:              # 보드 버튼 → 폰으로 알림
         send("보드 버튼 눌림")
