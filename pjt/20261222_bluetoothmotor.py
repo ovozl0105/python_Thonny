@@ -48,8 +48,8 @@ ble.irq(ble_irq)
 
 def send(msg):
     print(msg)
-if conn is not None:
-    ble.gatts_notify(conn, tx_handle, msg.encode())
+    if conn is not None:
+        ble.gatts_notify(conn, tx_handle, msg.encode())
     
 def duty_set(duty_data):
     m1 = m2 = m3 = m4 = duty_data
@@ -74,8 +74,8 @@ try:
                 send("모터 꺼짐")
             else:
                 send("모르는 명령:" + command)
-                command = ""
-                time.sleep_ms(10)
+            command = ""
+         time.sleep_ms(10)
     
 except KeyboardInterrupt:
     duty_set(0)

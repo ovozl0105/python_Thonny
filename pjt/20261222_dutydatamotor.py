@@ -1,4 +1,4 @@
-from machine import Pin, PWM,
+from machine import Pin, PWM
 import time
 
 M1_motor = PWM(Pin(4), freq=10000, duty=0)
